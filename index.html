@@ -50,7 +50,7 @@ button{font:inherit;padding:10px 18px;background:#1d3249;color:#fff;border:1px s
 <div id="menu"><header><h1>محاكي الطيران</h1><p>اختر طيارتك، وبعدين من وين بدك تقلع</p></header><div class="g" id="pl"></div>
 <div id="go"><button data-s="land"><b>إقلاع من القاعدة الجوية</b><small>مدرج طويل على الجزيرة العسكرية</small></button><button data-s="sea"><b>إقلاع من حاملة الطائرات</b><small>بالمنجنيق من عرض البحر</small></button><button data-s="big"><b>إقلاع من مطار الجزيرة الكبير</b><small>المطار الجديد بالجسور والمواقف</small></button><button data-s="civ"><b>إقلاع من المطار المدني</b><small>بين طيارات الركاب</small></button><button data-s="app"><b>تدريب هبوط على المدرج</b><small>بتبدأ بالجو، قدام المدرج</small></button></div>
 
-<details><summary>أزرار التحكم</summary><p>W/S: زيادة/تقليل السرعة، الأسهم أو الماوس: الأنف تحت/فوق، A/D: ميلان، Q/E: دفة، Shift: زيادة السرعة<br>G: العجلات، F: القلابات، B: الفرامل، C: المنجنيق، V: قمرة القيادة، حرّك الماوس (أو إصبعك) والطيارة بتلحقه، واسحب بالزر اليمين لتلف حول الطيارة، R: إعادة، M: القائمة (مجسم Su-34: rran81 على Sketchfab، ومجسما Su-27SM وF-35A: Jeyhun1985، A380: zairiq، 747: f8w، المدينة: Riyan، المطار: ririnhasra88، الجسر: killer456، قمرة الـ 737: hakai315، المفاتيح: StratoArt (كلها CC BY 4.0)، ومجسم F-16: bohmerang وقمرة Ka-50: VTX برخصة CC BY-NC-SA 4.0 على Sketchfab برخصة CC BY 4.0)، P: تشغيل أو إطفاء التأثيرات<br>الإقلاع من المدرج: اضغط W لآخر السرعة وعند 160 عقدة اسحب السهم لتحت أو حرّك الماوس لفوق. الهبوط: عجلات نازلة، حوالي 150 عقدة، ونزول خفيف.<br>T: بطيء ثم خطف، N: الخريطة<br>مجسم حاملة الطائرات: Muhamad Mirza Arrafi (Sketchfab)، CC BY 4.0</p></details></div>
+<details><summary>أزرار التحكم</summary><p>W/S أو الأسهم أو الماوس: الأنف تحت/فوق، A/D: ميلان، Q/E: دفة، Shift: تسارع، Ctrl: تباطؤ<br>G: العجلات، F: القلابات، B: الفرامل، C: المنجنيق، V: قمرة القيادة، حرّك الماوس (أو إصبعك) والطيارة بتلحقه، واسحب بالزر اليمين لتلف حول الطيارة، R: إعادة، M: القائمة (مجسم Su-34: rran81 على Sketchfab، ومجسما Su-27SM وF-35A: Jeyhun1985، A380: zairiq، 747: f8w، المدينة: Riyan، المطار: ririnhasra88، الجسر: killer456، قمرة الـ 737: hakai315، المفاتيح: StratoArt (كلها CC BY 4.0)، ومجسم F-16: bohmerang وقمرة Ka-50: VTX برخصة CC BY-NC-SA 4.0 على Sketchfab برخصة CC BY 4.0)، P: تشغيل أو إطفاء التأثيرات<br>الإقلاع من المدرج: اضغط Shift لآخر السرعة وعند 160 عقدة اسحب السهم لتحت أو حرّك الماوس لفوق. الهبوط: عجلات نازلة، حوالي 150 عقدة، ونزول خفيف.<br>T: بطيء ثم خطف، N: الخريطة<br>مجسم حاملة الطائرات: Muhamad Mirza Arrafi (Sketchfab)، CC BY 4.0</p></details></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <script src="pl.js"></script>
@@ -492,11 +492,11 @@ if(o.isSprite){o.scale.multiplyScalar(1+p.grow*dt*p.life/p.max);o.material.opaci
 if(p.life<=0){S.remove(o);o.material.dispose();parts.splice(i,1)}}}
 {const skip=new Set(papi),L=S.children.filter(o=>o.isMesh&&!o.isInstancedMesh&&!skip.has(o)&&!o.material.map&&!o.material.vertexColors&&/Plane|Box|Sphere|Torus/.test(o.geometry.type));L.forEach(o=>S.remove(o));S.add(merge(L))}
 let vmx=0,vmy=0,spi=0,sro=0,gp=1,AS=1,ft=.016,at=0,rf=0,smx=0,smy=0,hq=1,fc=0,mx=0,my=0,sp=0,sr=0,camQ=new THREE.Quaternion(),spool=0,landed='',shake=0,ox=0,oy=0,me,vel=V(),q=new THREE.Quaternion(),pos=V(),thr,gear,flap,view=0,msg='',dead,air,cat,start='land',run=false,G=1,K={};
-function reset(){parts.splice(0).forEach(p=>S.remove(p.o));boomL.intensity=0;if(me)S.remove(me);me=jet(P[sel]);const sea_=start=='sea';pos.set(sea_?CX:BX,sea_?DY+2.2:4.2,sea_?110:BZ+1450);vel.set(0,0,0);q.identity();camQ.identity();mx=my=smx=smy=vmx=vmy=spi=sro=0;gp=1;thr=0;spool=0;landed='';shake=0;gear=true;flap=true;dead=false;air=false;if(start=='big')setTimeout(()=>{pos.set(AIX+1150,4.2,AIZ-336);q.setFromAxisAngle(V(0,1,0),Math.PI/2);camQ.copy(q)});if(start=='civ')setTimeout(()=>pos.set(AX-132,4.2,AZ+560));cat=0;msg=sea_?'اضغط C للمنجنيق':'ارفع المحرك (W)';cockpit();if(start=='app'){pos.set(BX,162,BZ+4200);vel.set(0,-4,-82);thr=spool=.42;air=true;msg='هبوط: خلي الأضواء 2 أحمر 2 أبيض'}}
+function reset(){parts.splice(0).forEach(p=>S.remove(p.o));boomL.intensity=0;if(me)S.remove(me);me=jet(P[sel]);const sea_=start=='sea';pos.set(sea_?CX:BX,sea_?DY+2.2:4.2,sea_?110:BZ+1450);vel.set(0,0,0);q.identity();camQ.identity();mx=my=smx=smy=vmx=vmy=spi=sro=0;gp=1;thr=0;spool=0;landed='';shake=0;gear=true;flap=true;dead=false;air=false;if(start=='big')setTimeout(()=>{pos.set(AIX+1150,4.2,AIZ-336);q.setFromAxisAngle(V(0,1,0),Math.PI/2);camQ.copy(q)});if(start=='civ')setTimeout(()=>pos.set(AX-132,4.2,AZ+560));cat=0;msg=sea_?'اضغط C للمنجنيق':'ارفع المحرك (Shift)';cockpit();if(start=='app'){pos.set(BX,162,BZ+4200);vel.set(0,-4,-82);thr=spool=.42;air=true;msg='هبوط: خلي الأضواء 2 أحمر 2 أبيض'}}
 [...$('go').children].forEach(b=>b.onclick=()=>{start=b.dataset.s;audio();$('t').style.display='flex';$('bar').style.display='block';$('menu').style.display='none';run=true;reset()});
 function press(c){if(!run)return;if(c=='KeyG'&&air)gear=!gear;if(c=='KeyF')flap=!flap;if(c=='KeyP')fxOn=!fxOn;if(c=='KeyV'){view^=1;ox=oy=0}if(c=='KeyR')reset();if(c=='KeyT'&&!ramp)ramp=1.6;if(c=='KeyN')MAP.hidden=!MAP.hidden;if(c=='KeyM'){run=false;$('menu').style.display='block';$('bar').style.display=$('t').style.display='none'}
 if(c=='KeyC'&&start=='sea'&&!air&&vel.length()<2&&!dead){cat=2.2;thr=1;msg=''}}
-onkeydown=e=>{K[e.code]=1;if(!e.repeat)press(e.code);if(run)e.preventDefault()};onkeyup=e=>K[e.code]=0;onblur=()=>K={};
+onkeydown=e=>{K[e.code]=1;if(!e.repeat)press(e.code);if(run)e.preventDefault()};onkeyup=e=>K[e.code]=0;onblur=()=>K={};onbeforeunload=e=>{if(run){e.preventDefault();e.returnValue=''}};
 $('home').onclick=e=>{press('KeyM');K={};$('bar').style.display='none';$('t').style.display='none';e.target.blur()};
 for(const b of $('spd').querySelectorAll('button')){b.style.touchAction='none';b.style.userSelect='none';b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);K[b.dataset.k]=1};b.onpointerup=b.onpointercancel=()=>K[b.dataset.k]=0}
 $('q').onclick=e=>{hq^=1;$('q').textContent=hq?'✨ جودة عالية':'⚡ سريع';e.target.blur()};
@@ -506,8 +506,8 @@ if('ontouchstart'in window)for(const set of[[['KeyA','⟲'],['ArrowUp','▼'],['
 function ground(){if(Math.abs(pos.x-AIX)<2300&&Math.abs(pos.z-AIZ)<1150)return 2;if(Math.abs(pos.x-(AX-2600))<620&&Math.abs(pos.z-AZ)<1100)return 2;if(pos.x>AX-1800&&pos.x<AX-840&&Math.abs(pos.z-AZ)<11)return 2;if(Math.abs(pos.x-(AX+1750))<750&&Math.abs(pos.z-AZ)<1100)return 2;if(Math.abs(pos.x-(AX+930))<260&&Math.abs(pos.z-AZ)<11)return 2;if(Math.abs(pos.x-AX)<750&&Math.abs(pos.z-AZ)<1250)return 2;if(Math.abs(pos.x-CX)<32&&Math.abs(pos.z)<165)return DY;if(Math.abs(pos.x-BX)<2200&&Math.abs(pos.z-BZ)<5000)return 2;return null}
 function crash(t){if(dead)return;boom();dead=true;msg=t+' (R للإعادة)';vel.set(0,0,0);thr=0}
 function step(dt){if(dead)return;const p=P[sel],k=c=>K[c]?1:0;
-thr=Math.min(1,Math.max(0,thr+((k('KeyW')|k('ShiftLeft')|k('ShiftRight'))-(k('KeyS')|k('ControlLeft')|k('ControlRight')))*dt*.6));
-let pi=k('ArrowDown')-k('ArrowUp'),ro=(k('KeyD')|k('ArrowRight'))-(k('KeyA')|k('ArrowLeft')),ya=k('KeyE')-k('KeyQ');
+thr=Math.min(1,Math.max(0,thr+((k('ShiftLeft')|k('ShiftRight'))-(k('ControlLeft')|k('ControlRight')))*dt*.6));
+let pi=(k('KeyS')|k('ArrowDown'))-(k('KeyW')|k('ArrowUp')),ro=(k('KeyD')|k('ArrowRight'))-(k('KeyA')|k('ArrowLeft')),ya=k('KeyE')-k('KeyQ');
 let steer=0;{const eu=new THREE.Euler().setFromQuaternion(q,'YXZ'),cl=v_=>Math.max(-1,Math.min(1,v_)),dz=v_=>{const a_=Math.max(0,Math.abs(v_)-.04)/.96;return Math.sign(v_)*Math.pow(Math.min(1,a_),1.7)};{const h_=Math.min(dt,.03);vmx+=((mx-smx)*30-vmx*11)*h_;vmy+=((my-smy)*30-vmy*11)*h_;smx+=vmx*h_;smy+=vmy*h_}
 if(!pi&&!ro){steer=dz(smx);ro=air?cl((steer*.8+eu.z)*1.8):steer;pi=air?cl((-dz(smy)*.5-eu.x)*2.5):cl(-dz(smy)*2)}{const e_=Math.min(1,dt*7);spi+=(pi-spi)*e_;sro+=(ro-sro)*e_;pi=spi;ro=sro}sp=pi;sr=ro}
 let f=V(0,0,-1).applyQuaternion(q),u=V(0,1,0).applyQuaternion(q),r=V(1,0,0).applyQuaternion(q);
@@ -524,7 +524,7 @@ vel.addScaledVector(a,dt);pos.addScaledVector(vel,dt);
 const gh=ground(),mh=th(pos.x,pos.z);if(CITY.some(b=>pos.y<b[4]&&Math.abs(pos.x-b[0])<b[2]+2&&Math.abs(pos.z-b[1])<b[3]+2))return crash('اصطدمت بمبنى');if(mh>0&&pos.y<mh+3)return crash('اصطدمت بالجبل');
 if(gh!==null&&pos.y<=gh+2.2){const e=new THREE.Euler().setFromQuaternion(q,'YXZ');
 if(air){if(!gear)return crash('تحطمت: العجلات مرفوعة');if(vel.y<-8)return crash('تحطمت: هبوط قوي');if(Math.abs(e.z)>.25||e.x<-.12)return crash('تحطمت: زاوية غلط');
-air=false;const fpm=Math.round(-vel.y*197);smoke(14,9);screech();shake=.6;landed=fpm<300?'ممتاز':fpm<700?'جيد':'قاسي';msg=`لمسة ${landed} (${fpm} قدم/دقيقة) — افرمل B`}
+air=false;const fpm=Math.round(-vel.y*197);smoke(14,9);screech();shake=.6;landed=fpm<300?'ممتاز':fpm<700?'جيد':'قاسي';msg=`لمسة ${landed} (${fpm} FPM) — افرمل B`}
 if(pos.y<gh-1)return crash('اصطدمت بالحافة');
 pos.y=gh+2.2;vel.y=Math.max(0,vel.y);e.z=0;
 e.x=Math.max(0,Math.min(.28,e.x+(v>60?pi*.45:-.4)*dt));e.y-=(ro+ya)*dt*(v<60?.5:.15)*Math.min(1,v/5);q.setFromEuler(e);
@@ -541,14 +541,28 @@ const box_=(a,b,w,l,c,t)=>{const[u,v]=P_(a,b);x.fillStyle=c;x.fillRect(u-w/144,v
 box_(BX,BZ,4400,10000,'#56663c');box_(BX,BZ,160,3700,'#222','القاعدة الجوية');box_(CX,0,200,420,'#aaa','حاملة الطائرات');box_(AX,AZ,1800,3000,'#56663c');box_(AX,AZ,500,1760,'#ccc','المطار المدني');
 const[u,v]=P_(pos.x,pos.z),e=new THREE.Euler().setFromQuaternion(q,'YXZ');x.save();x.translate(u,v);x.rotate(-e.y);x.fillStyle='#ffb000';x.beginPath();x.moveTo(0,-13);x.lineTo(9,10);x.lineTo(-9,10);x.fill();x.restore()},150);
 function size(){R.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();hc.width=innerWidth;hc.height=innerHeight}onresize=size;size();
+function panel(e,hd){const W=hc.width,H=hc.height;h.save();
+const w=620,k=Math.min(1,(W-16)/w),mono='px Consolas,monospace';
+const txt=(t,x,y,sz,c,al)=>{h.fillStyle=c||'#fff';h.font=sz+mono;h.textAlign=al||'left';h.fillText(t,x,y)};
+const box=(x,y,bw,bh)=>{h.fillStyle='#0f1923d9';h.fillRect(x,y,bw,bh);h.strokeStyle='#ffffff40';h.lineWidth=1;h.strokeRect(x,y,bw,bh)};
+h.translate((W-w*k)/2,8);h.scale(k,k);box(0,0,w,62);
+const cell=(x,l,u,v)=>{txt(l,x+8,17,11,'#aab');txt(u,x+102,17,10,'#778','right');txt(v,x+102,48,21,'#fff','right')};
+cell(0,'IAS','KT',Math.round(vel.length()*1.944));cell(110,'GS','KT',Math.round(Math.hypot(vel.x,vel.z)*1.944));
+cell(400,'ALT','FT',Math.round(Math.max(0,pos.y-4.2)*3.281));cell(510,'V/S','FPM',Math.round(vel.y*196.85/10)*10);
+h.save();h.beginPath();h.rect(220,0,180,62);h.clip();
+for(let d=Math.ceil((hd-30)/5)*5;d<=hd+30;d+=5){const x=310+(d-hd)*3;h.fillStyle='#ccd';h.fillRect(x,d%10?54:50,1,12);if(d%10==0)txt((d+360)%360,x,40,11,'#99a','center')}h.restore();
+box(280,2,60,34);txt(String(hd).padStart(3,'0'),310,26,20,'#fff','center');h.fillStyle='#4de1ff';h.fillRect(309,44,2,18);
+h.restore();h.save();
+const b=440,j=Math.min(1,(W-16)/b);h.translate((W-b*j)/2,H-54*j);h.scale(j,j);box(0,0,b,46);
+[['PWR',Math.round(thr*100)+'%'],['FLAPS',flap?'DN':'UP'],['GEAR',gear?'DN':'UP'],['BRAKE',K.KeyB?'ON':'OFF'],['G',air?G.toFixed(1):'1.0']].forEach(([l,v],i)=>{txt(l,i*88+10,16,11,'#aab');txt(v,i*88+10,37,17)});
+h.restore()}
 function hud(){$('spd').style.display=run?'block':'none';$('sv').textContent=Math.round(thr*100)+'%';const W=hc.width,H=hc.height;h.clearRect(0,0,W,H);if(!run)return;h.font='bold 16px Tahoma';h.fillStyle=h.strokeStyle='#5dff8f';h.lineWidth=2;h.textAlign='left';
 const e=new THREE.Euler().setFromQuaternion(q,'YXZ'),hd=Math.round((360-e.y*57.3)%360);
-[`السرعة ${Math.round(vel.length()*1.944)} عقدة`,`الارتفاع ${Math.round(Math.max(0,pos.y-4.2)*3.281)} قدم`,`الاتجاه ${hd}°`,`المحرك ${Math.round(thr*100)}%`,`G ${air?G.toFixed(1):'1.0'}`,`العجلات ${gear?'نازلة':'مرفوعة'}`,`القلابات ${flap?'مفتوحة':'مغلقة'}`].forEach((t,i)=>h.fillText(t,12,26+i*22));
-if(!view){h.globalAlpha=.45;h.beginPath();h.arc(W/2,H/2,Math.min(W,H)*.05,0,7);h.stroke();h.globalAlpha=1}h.textAlign='center';h.font='bold 22px Tahoma';h.fillText(msg,W/2,70);
+panel(e,hd);if(!view){h.globalAlpha=.45;h.beginPath();h.arc(W/2,H/2,Math.min(W,H)*.05,0,7);h.stroke();h.globalAlpha=1}h.textAlign='center';h.font='bold 22px Tahoma';h.fillText(msg,W/2,110);
 if(view){const r=Math.min(W,H)*.085,y0=H-r-70,e_=new THREE.Euler().setFromQuaternion(q,'YXZ');
 const dial=(x,v,max,t)=>{h.save();h.textAlign='center';h.fillStyle='#07120dd9';h.strokeStyle='#5f9';h.lineWidth=2;h.beginPath();h.arc(x,y0,r,0,7);h.fill();h.stroke();for(let i=0;i<=10;i++){const a=2.36+i*.471;h.beginPath();h.moveTo(x+Math.cos(a)*r*.82,y0+Math.sin(a)*r*.82);h.lineTo(x+Math.cos(a)*r*.96,y0+Math.sin(a)*r*.96);h.stroke()}
 const a=2.36+Math.min(1,v/max)*4.71;h.strokeStyle='#fb3';h.lineWidth=3;h.beginPath();h.moveTo(x,y0);h.lineTo(x+Math.cos(a)*r*.75,y0+Math.sin(a)*r*.75);h.stroke();h.fillStyle='#fff';h.font='bold 13px Tahoma';h.fillText(t,x,y0-r*.35);h.fillText(Math.round(v),x,y0+r*.55);h.restore()};
-dial(r+14,vel.length()*1.944,800,'عقدة');dial(W-r-14,Math.max(0,pos.y-4.2)*3.281,20000,'قدم');
+dial(r+14,vel.length()*1.944,800,'KT');dial(W-r-14,Math.max(0,pos.y-4.2)*3.281,20000,'FT');
 h.save();h.beginPath();h.arc(r*3+28,y0,r,0,7);h.clip();h.translate(r*3+28,y0);h.rotate(e_.z);const o=Math.max(-r,Math.min(r,e_.x*r*1.8));h.fillStyle='#2a6fb0';h.fillRect(-2*r,-3*r+o,4*r,3*r);h.fillStyle='#7a5a32';h.fillRect(-2*r,o,4*r,3*r);h.fillStyle='#fff';h.fillRect(-2*r,o-1,4*r,2);h.restore();h.fillStyle='#fb3';h.fillRect(r*3+28-r*.5,y0-2,r,4)}
 if(view){h.save();const cy=H*.5;h.translate(W/2,cy);h.rotate(e.z);for(let d=-30;d<=30;d+=10){const y=(e.x*57.3-d)*H/65;if(Math.abs(y)<H*.22){const l=d?50:130;h.beginPath();h.moveTo(-l,y);h.lineTo(-20,y);h.moveTo(20,y);h.lineTo(l,y);h.stroke()}}h.restore();h.strokeRect(W/2-4,cy-4,8,8)}}
 // ===== تأثيرات =====
