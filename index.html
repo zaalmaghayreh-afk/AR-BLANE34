@@ -555,7 +555,7 @@ function out(){if(!ac.master){ac.master=ac.createGain();ac.master.gain.value=vol
 const vbox=document.createElement('div');vbox.style.cssText='position:fixed;z-index:6;right:10px;top:52px;direction:ltr;display:flex;gap:4px;align-items:center;background:#0f1923d9;color:#fff;padding:4px 6px;font:14px Consolas,monospace;border:1px solid #ffffff40';
 const vtxt=document.createElement('span');function setVol(d){vol=Math.round(Math.max(0,Math.min(1.5,vol+d))*10)/10;if(ac&&ac.master)ac.master.gain.value=vol;vtxt.textContent='🔊 '+Math.round(vol*100)+'%';try{localStorage.fsVol=vol}catch(e){}}
 for(const[l,d]of[['−',-.1],['+',.1]]){const b=document.createElement('button');b.textContent=l;b.style.cssText='width:30px;height:28px;cursor:pointer';b.onclick=()=>{setVol(d);b.blur()};vbox.append(b)}
-vbox.insertBefore(vtxt,vbox.lastChild);document.body.append(vbox);setVol(0);
+vbox.insertBefore(vtxt,vbox.lastChild);document.body.append(vbox);keys.id='hkeys';kb.id='hkb';bot.id='hbot';apb.id='hap';wal.id='hwal';vbox.id='hvol';setVol(0);
 addEventListener('keydown',e=>{if(e.code=='Minus')setVol(-.1);if(e.code=='Equal')setVol(.1)});
 function alarm(){const now=performance.now();if(now<alarmAt)return;alarmAt=now+4000;try{if(ac)for(let i=0;i<4;i++){const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.22;o.type='square';o.frequency.setValueAtTime(520,t);o.frequency.exponentialRampToValueAtTime(300,t+.14);g.gain.setValueAtTime(.18,t);g.gain.setValueAtTime(0,t+.15);o.connect(g);g.connect(out());o.start(t);o.stop(t+.16)}
 const m=new SpeechSynthesisUtterance('Mayday, mayday, mayday!');m.lang='en-US';m.rate=1.15;m.volume=Math.min(1,vol);setTimeout(()=>{speechSynthesis.cancel();speechSynthesis.speak(m)},900)}catch(e){}}
